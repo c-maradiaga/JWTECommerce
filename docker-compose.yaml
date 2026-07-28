@@ -48,7 +48,7 @@ services:
         condition: service_healthy
     networks:
       - app-network
-      - coolify
+      - coolify  ## Comentarlo para cuando se trabaja en Local, ya que en local no existe Coolify.
 
 volumes:
   sqlserver-data:
