@@ -9,12 +9,21 @@ using Microsoft.IdentityModel.Protocols.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using System.Data.SqlClient;
+using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 
 //? Add services to the container. Agregando los Services:
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
         options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddResponseCaching(options =>
+{
+   options.MaximumBodySize = 1024 * 1024; //? Un Mega
+   options.UseCaseSensitivePaths = true;
+
+});
+
 
 //? Registrando la D.I. (Interfaz y su respectivo Repositorio)
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
@@ -51,7 +60,13 @@ builder.Services.AddAuthentication(options =>
 });
 
 
-builder.Services.AddControllers();
+builder.Services.AddControllers(options =>
+{
+    options.CacheProfiles.Add(CacheProfiles.Default10, CacheProfiles.Profile10);
+    options.CacheProfiles.Add(CacheProfiles.Default20, CacheProfiles.Profile20);
+});
+
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 //? Se quito para usar Swagger: builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
@@ -97,13 +112,14 @@ var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 //? Se quitaron para usar Swagger
+
 // if (app.Environment.IsDevelopment())
 // {
 //     app.MapOpenApi();
 //     app.MapScalarApiReference();
 // }
 
-// --- INICIO DE BLOQUE SEGURO DE MIGRACIONES ---
+#region --- INICIO DE BLOQUE SEGURO DE MIGRACIONES ---
 // using (var scope = app.Services.CreateScope())
 // {
 //     var services = scope.ServiceProvider;
@@ -142,7 +158,7 @@ var app = builder.Build();
 //     }
 // }
 // --- FIN DE BLOQUE SEGURO DE MIGRACIONES ---
-
+#endregion
 
 
 app.UseSwagger();
@@ -183,6 +199,10 @@ using (var scope = app.Services.CreateScope())
 //! Definiendo que se va a utilizar las politica de CORS:
 //app.UseCors("AllowSpecificOrigin");
 app.UseCors(PolicyNames.AllowSpecificOrigin);
+
+//! El uso de Cache debe estar Despues del app.UseCors
+app.UseResponseCaching();
+
 
 app.UseAuthentication(); // Agregando el middleware de Autenticación, para que se pueda validar el token en cada request. Se debe agregar antes de UseAuthorization
 app.UseAuthorization();

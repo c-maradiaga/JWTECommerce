@@ -30,6 +30,9 @@ public class CategoriesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status200OK)]
     /// [EnableCors("AllowSpecificOrigin")]
     /// [EnableCors(PolicyNames.AllowSpecificOrigin)]
+    //[ResponseCache(Duration = 10)]
+    //[ResponseCache(CacheProfileName = "Duration10")]
+    [ResponseCache(CacheProfileName = CacheProfiles.Default10)]
     [AllowAnonymous]
     public IActionResult GetCategories()
     {

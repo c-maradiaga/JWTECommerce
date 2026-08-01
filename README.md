@@ -346,6 +346,48 @@ Para desplegar tu Web API sin exponer ni subir manualmente tu código al VPS, se
 ### 2. Preparar el proyecto con Git y GitHub
 
 
+### Uso de Cache
+.NET permite tres tipo de cache:
+       Cache en memoria (IMemoryCache)
+       Cache Distribuido (IDistributedCache)
+       Cache en el Middlewar
+En program.cs agregar builder.Services.AddResponseCaching()       
+
+NOTA: UseCors debe llamarse antes que UseResponseCaching al usar Middleware CORS
+
+### Perfiles de Cache:
+En AddControllers se agrega el perfil de Cache
+```
+builder.Services.AddControllers(options =>
+{
+    options.CacheProfiles.Add("Default10", new CacheProfile()
+    {
+        Duration = 10
+    });
+    options.CacheProfiles.Add("Default20", new CacheProfile()
+    {
+        Duration = 20
+    }) ;            
+});
+```
+Usando Profiles con la clase de constantes que se definio en la carpeta Constants:
+```
+builder.Services.AddControllers(options =>
+{
+    options.CacheProfiles.Add(CacheProfiles.Default10, CacheProfiles.Profile10);
+    options.CacheProfiles.Add(CacheProfiles.Default20, CacheProfiles.Profile20);
+});
+
+En el Controller: 3 formas de definirlo
+```
+    //[ResponseCache(Duration = 10)]
+    //[ResponseCache(CacheProfileName = "Duration10")]
+    [ResponseCache(CacheProfileName = CacheProfiles.Default10)]
+```    
+
+
+
+```
 
 
 
