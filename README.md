@@ -377,17 +377,22 @@ builder.Services.AddControllers(options =>
     options.CacheProfiles.Add(CacheProfiles.Default10, CacheProfiles.Profile10);
     options.CacheProfiles.Add(CacheProfiles.Default20, CacheProfiles.Profile20);
 });
-
+```
 En el Controller: 3 formas de definirlo
 ```
     //[ResponseCache(Duration = 10)]
     //[ResponseCache(CacheProfileName = "Duration10")]
     [ResponseCache(CacheProfileName = CacheProfiles.Default10)]
 ```    
+### Versionado:
+## Enfoque de Versionamiento:
+* En la ruta (/api/v1/productos)
+* En el query string (?api-version=1.0)
+* En el Header (api-version: 1.0)
+
+Agregar antes del AddCors:
 
 
-
-```
 
 
 

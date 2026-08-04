@@ -10,6 +10,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using System.Data.SqlClient;
 using Microsoft.AspNetCore.Mvc;
+using Asp.Versioning;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -93,6 +94,21 @@ builder.Services.AddSwaggerGen(options =>
         In = ParameterLocation.Header,
         Description = "Introduce el token JWT en este formato: Bearer {tu_token_aquí}"
     });
+});
+
+//? Agregando para el Versionado: (Va siempre antes del AddCors)
+var apiVersioningBuilder = builder.Services.AddApiVersioning(options =>
+{
+   // Si el cliente No envia la version que desea usar, definimos una por default:
+   options.AssumeDefaultVersionWhenUnspecified = true;
+   options.DefaultApiVersion = new ApiVersion(1, 0); //? Version por default
+   options.ReportApiVersions =  true; // para que el cliente pueda saber que versiones tenemos.
+   //options.ApiVersionReader = ApiVersionReader.Combine(new QueryStringApiVersionReader("api-version")); //  /api/?api-version
+});
+apiVersioningBuilder.AddApiExplorer(options =>
+{
+   options.GroupNameFormat = "'v'VVV" ; // para que muestre v1, v2, v3, etc.
+   options.SubstituteApiVersionInUrl = true; // api/v{version}/products
 });
 
 
