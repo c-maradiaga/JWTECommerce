@@ -346,7 +346,10 @@ Para desplegar tu Web API sin exponer ni subir manualmente tu código al VPS, se
 ### 2. Preparar el proyecto con Git y GitHub
 
 
-
+### Versionado:
+Instalacion de pagquetes:
+       Asp.Versioning.Mvc
+       Asp.Versioning.Mvc.ApiExplore.
 
 
 
