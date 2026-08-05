@@ -346,62 +346,13 @@ Para desplegar tu Web API sin exponer ni subir manualmente tu código al VPS, se
 ### 2. Preparar el proyecto con Git y GitHub
 
 
-<<<<<<< HEAD
-### Versionado:
+### Versionado: [3]
 Instalacion de pagquetes:
        Asp.Versioning.Mvc
        Asp.Versioning.Mvc.ApiExplore.
-=======
-### Uso de Cache
-.NET permite tres tipo de cache:
-       Cache en memoria (IMemoryCache)
-       Cache Distribuido (IDistributedCache)
-       Cache en el Middlewar
-En program.cs agregar builder.Services.AddResponseCaching()       
 
-NOTA: UseCors debe llamarse antes que UseResponseCaching al usar Middleware CORS
-
-### Perfiles de Cache:
-En AddControllers se agrega el perfil de Cache
-```
-builder.Services.AddControllers(options =>
-{
-    options.CacheProfiles.Add("Default10", new CacheProfile()
-    {
-        Duration = 10
-    });
-    options.CacheProfiles.Add("Default20", new CacheProfile()
-    {
-        Duration = 20
-    }) ;            
-});
-```
-Usando Profiles con la clase de constantes que se definio en la carpeta Constants:
-```
-builder.Services.AddControllers(options =>
-{
-    options.CacheProfiles.Add(CacheProfiles.Default10, CacheProfiles.Profile10);
-    options.CacheProfiles.Add(CacheProfiles.Default20, CacheProfiles.Profile20);
-});
-```
-En el Controller: 3 formas de definirlo
-```
-    //[ResponseCache(Duration = 10)]
-    //[ResponseCache(CacheProfileName = "Duration10")]
-    [ResponseCache(CacheProfileName = CacheProfiles.Default10)]
-```    
-### Versionado:
-## Enfoque de Versionamiento:
-* En la ruta (/api/v1/productos)
-* En el query string (?api-version=1.0)
-* En el Header (api-version: 1.0)
-
-Agregar antes del AddCors:
-
-
-
->>>>>>> 0fc1d207d7f55efebab17cbf42b79ce101c05a64
-
+### Versionado: Multiples versiones [4]
+En program.cs
 
 
 ## License
