@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using AutoMapper;
 using JWTECommerce.Constants;
 using JWTECommerce.Models;
@@ -26,10 +27,17 @@ public class CategoriesController : ControllerBase
     }
 
     [HttpGet]
+    //[Route("api/v{version:apiVersion}/[controller]")]
+    [Route("api/[controller]")]
+    [ApiVersion("1.0")]
+    [ApiVersion("2.0")]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     /// [EnableCors("AllowSpecificOrigin")]
     /// [EnableCors(PolicyNames.AllowSpecificOrigin)]
+    //[ResponseCache(Duration = 10)]
+    //[ResponseCache(CacheProfileName = "Duration10")]
+    [ResponseCache(CacheProfileName = CacheProfiles.Default10)]
     [AllowAnonymous]
     public IActionResult GetCategories()
     {
