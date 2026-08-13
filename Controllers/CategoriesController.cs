@@ -5,7 +5,6 @@ using JWTECommerce.Models;
 using JWTECommerce.Models.Dtos;
 using JWTECommerce.Repository.IRepository;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 
 namespace JWTECommerce.Controllers;
