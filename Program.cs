@@ -92,7 +92,12 @@ var apiVersionBuilder = builder.Services.AddApiVersioning(option =>
 });
 
 //? [4] 
-
+apiVersionBuilder.AddApiExplorer(options =>
+{
+   options.GroupNameFormat = "'v'VVV"; // v1, v2, v3
+   options.SubstituteApiVersionInUrl = true; // api/v{version}/products
+  // options.ApiVersionReader = ApiVersionReader.Combine(new QueryStringApiVersionReader("api-version")); //?api-version ApiVersionReader da Error
+});
 
 //? Agregando CORS:
 builder.Services.AddCors(options =>
