@@ -9,6 +9,8 @@ This project is a RESTful API built with ASP.NET Core that implements JWT-based 
 [URL del repositorio del proyecto](https://github.com/c-maradiaga/JWTECommerce)
 [URL del repositorio del Curso](https://github.com/DevTalles-corp/cs-apiEcommerce/tree/fin-seccion-3)
 
+### Para publcar: Todoslosperros*
+
 ## Requirements
 
 - .NET 10.0 or later

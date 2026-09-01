@@ -54,7 +54,15 @@ builder.Services.AddAuthentication(options =>
 });
 
 
-builder.Services.AddControllers();
+// ANTES:builder.Services.AddControllers();
+builder.Services.AddControllers(option =>
+    {
+        option.CacheProfiles.Add(CacheProfiles.Default10, CacheProfiles.Profile10);
+        option.CacheProfiles.Add(CacheProfiles.Default20, CacheProfiles.Profile20);
+    }
+);
+
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 //? Se quito para usar Swagger: builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();

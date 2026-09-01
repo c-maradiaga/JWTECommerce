@@ -53,8 +53,6 @@ public class CategoriesController : ControllerBase
 
     [HttpGet]
     [AllowAnonymous]
-    //[Route("api/v{version:apiVersion}/[controller]")]
-    [Route("api/[controller]")]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     /// [EnableCors("AllowSpecificOrigin")]
